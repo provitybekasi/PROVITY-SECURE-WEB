@@ -33,11 +33,18 @@ jobs:
         uses: actions/checkout@v4
       - name: Setup Pages
         uses: actions/configure-pages@v5
+      - name: Prepare secure frontend
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p _site
+          cp -- index.html Portal.html Admin.html Account.html Users.html sales_cabang_secure_trial.html custab_secure.html mg_secure.html provity-config-v4.js provity-auth-v4.js _site/
+          touch _site/.nojekyll
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          # Upload entire repository
-          path: '.'
+          # Publish only the active Secure frontend; never include workbooks or legacy test pages.
+          path: '_site'
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
