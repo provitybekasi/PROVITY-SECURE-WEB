@@ -91,7 +91,7 @@
         showStatus('Login berhasil. Mengarahkan ke portal...', true);
         // Keep role and active-state enforcement on every protected page too.
         if (profile.must_change_password) location.replace('Account.html');
-        else if (profile.role === 'ADMIN') location.replace('Portal.html');
+        else if (profile.role === 'ADMIN') location.replace(nextPortal);
         else location.replace(nextPortal);
       } catch (error) {
         await sb.auth.signOut();
@@ -202,7 +202,7 @@
         form.append('dataset', $('dataset').value);
         const { data: { session } } = await sb.auth.getSession();
         if (!session) throw new Error('Sesi berakhir. Silakan login kembali.');
-        const endpoint = form.get('dataset') === 'mg_toko' ? 'portal-mg' : form.get('dataset') === 'sales_custab' ? 'portal-custab' : 'portal-data';
+        const endpoint = form.get('dataset') === 'mg_toko' ? 'portal-mg' : form.get('dataset') === 'sales_custab' ? 'portal-custab' : form.get('dataset') === 'stock_sembako' ? 'portal-stock' : 'portal-data';
         const response = await fetch(config.url.replace(/\/$/, '') + '/functions/v1/' + endpoint, {
           method: 'POST',
           headers: { Authorization: 'Bearer ' + session.access_token, apikey: config.key },
